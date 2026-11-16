@@ -5,8 +5,8 @@ import { siteConfig } from '../data/siteConfig'
 
 const values = [
   { icon: HeartHandshake, hindi: 'मेहमान नवाज़ी', title: 'Pahadi hospitality', text: 'In the hills, a guest is family. Walk in hungry, and we’ll look after the rest.' },
-  { icon: Flame, hindi: 'गरमा-गरम', title: 'Freshly prepared', text: 'Momos off the steamer, chicken off the kadai, rotis off the tawa — made with care.' },
-  { icon: Users, hindi: 'सबके लिए', title: 'Something for everyone', text: 'Veg, chicken, egg, chai and shakes — easy favourites for every age and appetite.' },
+  { icon: Flame, hindi: 'गरमा-गरम', title: 'Freshly prepared', text: 'Parathas and rotis off the tawa, momos off the steamer, chicken off the kadai — made with care.' },
+  { icon: Users, hindi: 'सबके लिए', title: 'Something for everyone', text: 'Parathas, Chinese, chicken, egg, chai and shakes — favourites for every age and appetite.' },
 ]
 
 export default function Welcome() {

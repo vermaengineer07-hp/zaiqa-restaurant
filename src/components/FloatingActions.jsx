@@ -1,9 +1,15 @@
-import { BookOpen, Phone, ShoppingBag, MessageCircle, CheckCircle2 } from 'lucide-react'
-import { siteConfig, whatsappLink } from '../data/siteConfig'
+import { Home, BookOpen, MapPin, ShoppingBag, MessageCircle, CheckCircle2 } from 'lucide-react'
+import { whatsappLink } from '../data/siteConfig'
 import { useOrder } from '../context/OrderContext'
+import { useScrollSpy } from '../hooks/useReveal'
+
+const SECTIONS = ['home', 'welcome', 'menu', 'gallery', 'visit']
 
 export default function FloatingActions() {
-  const { count, openDrawer, toast } = useOrder()
+  const { count, openDrawer, toast, drawerOpen } = useOrder()
+  const section = useScrollSpy(SECTIONS)
+  const tab = drawerOpen ? 'order' : section === 'menu' ? 'menu' : section === 'visit' ? 'visit' : section === 'gallery' ? '' : 'home'
+
   return (
     <>
       {toast && (
@@ -20,19 +26,20 @@ export default function FloatingActions() {
             <ShoppingBag size={19} /><span>My order</span><b key={count}>{count}</b>
           </button>
         )}
-        <a className="float-wa" href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="Chat with ZAIQA on WhatsApp">
+        <a className="float-wa" href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="Chat with ZaiQa on WhatsApp">
           <MessageCircle size={20} /><span>Chat with us</span>
         </a>
       </div>
 
-      {/* Mobile bottom dock */}
+      {/* Mobile app-style tab bar */}
       <nav className="mobile-dock" aria-label="Quick actions">
-        <a href="#menu"><BookOpen size={20} /><span>Menu</span></a>
-        <a href={`tel:${siteConfig.phoneLink}`}><Phone size={20} /><span>Call</span></a>
-        <button onClick={openDrawer} className="dock-order">
-          <span className="dock-order-icon"><ShoppingBag size={21} />{count > 0 && <b key={count}>{count}</b>}</span><span>Order</span>
+        <a href="#home" className={tab === 'home' ? 'active' : ''}><Home size={21} /><span>Home</span></a>
+        <a href="#menu" className={tab === 'menu' ? 'active' : ''}><BookOpen size={21} /><span>Menu</span></a>
+        <button onClick={openDrawer} className={`dock-order ${tab === 'order' ? 'active' : ''}`} aria-label={`My order, ${count} items`}>
+          <span className="dock-order-icon"><ShoppingBag size={22} />{count > 0 && <b key={count}>{count}</b>}</span><span>Order</span>
         </button>
-        <a href={whatsappLink()} target="_blank" rel="noreferrer"><MessageCircle size={20} /><span>WhatsApp</span></a>
+        <a href="#visit" className={tab === 'visit' ? 'active' : ''}><MapPin size={21} /><span>Visit</span></a>
+        <a href={whatsappLink()} target="_blank" rel="noreferrer"><MessageCircle size={21} /><span>Chat</span></a>
       </nav>
     </>
   )

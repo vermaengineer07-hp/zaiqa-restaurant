@@ -3,16 +3,39 @@ import { X, Plus, Minus, Trash2, Phone, ShoppingBag, MessageCircle } from 'lucid
 import { useOrder } from '../context/OrderContext'
 import { siteConfig, whatsappLink } from '../data/siteConfig'
 import DietMark from './DietMark'
-import { KulluBand } from './HimachaliArt'
+import { formatPrice } from '../data/menu'
 
 const MODES = ['Dine-in', 'Takeaway']
 
 export default function OrderDrawer() {
-  const { lines, count, setQty, clear, drawerOpen, closeDrawer } = useOrder()
+  const { lines, count, total, setQty, clear, drawerOpen, closeDrawer } = useOrder()
   const [mode, setMode] = useState('Dine-in')
   const [name, setName] = useState('')
   const [note, setNote] = useState('')
   const panelRef = useRef(null)
+  const drag = useRef(null)
+
+  // Swipe the bottom sheet down to close it (mobile).
+  const onDragStart = e => {
+    if (window.innerWidth > 760 || e.target.closest('button')) return
+    drag.current = { y: e.clientY, dy: 0 }
+    panelRef.current.style.transition = 'none'
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+  }
+  const onDragMove = e => {
+    if (!drag.current) return
+    drag.current.dy = Math.max(0, e.clientY - drag.current.y)
+    panelRef.current.style.transform = `translateY(${drag.current.dy}px)`
+  }
+  const onDragEnd = () => {
+    if (!drag.current) return
+    const { dy } = drag.current
+    drag.current = null
+    panelRef.current.style.transition = ''
+    panelRef.current.style.transform = ''
+    if (dy > 90) closeDrawer()
+  }
+  const dragProps = { onPointerDown: onDragStart, onPointerMove: onDragMove, onPointerUp: onDragEnd, onPointerCancel: onDragEnd }
 
   useEffect(() => {
     if (!drawerOpen) return
@@ -26,21 +49,23 @@ export default function OrderDrawer() {
   const message = [
     'Ram Ram ji ZAIQA! I would like to order:',
     '',
-    ...lines.map(l => `• ${l.qty} × ${l.name}${l.option ? ` (${l.option})` : ''}`),
+    ...lines.map(l => `• ${l.qty} × ${l.name}${l.option ? ` (${l.option})` : ''} — ${formatPrice(l.lineTotal)}`),
+    '',
+    `Total: ${formatPrice(total)}`,
     '',
     `Order type: ${mode}`,
     name.trim() ? `Name: ${name.trim()}` : null,
     note.trim() ? `Note: ${note.trim()}` : null,
     '',
-    'Please confirm availability and the total. Thank you!',
+    'Please confirm availability. Thank you!',
   ].filter(v => v !== null).join('\n')
 
   return (
     <div className={`drawer-root ${drawerOpen ? 'open' : ''}`} aria-hidden={!drawerOpen}>
       <div className="drawer-backdrop" onClick={closeDrawer} />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Your order" tabIndex={-1} ref={panelRef}>
-        <KulluBand height={14} />
-        <div className="drawer-head">
+      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Your order" tabIndex={-1} ref={panelRef} data-lenis-prevent>
+        <div className="drawer-grab" {...dragProps}><span /></div>
+        <div className="drawer-head" {...dragProps}>
           <div>
             <span className="eyebrow">Your thali</span>
             <h3>My order {count > 0 && <small>({count})</small>}</h3>
@@ -61,7 +86,11 @@ export default function OrderDrawer() {
               {lines.map(l => (
                 <li key={l.key}>
                   <DietMark diet={l.diet} />
-                  <div className="line-text"><strong>{l.name}</strong>{l.option && <small>{l.option}</small>}</div>
+                  <div className="line-text">
+                    <strong>{l.name}</strong>
+                    <small>{l.option && `${l.option} · `}{formatPrice(l.price)} each</small>
+                  </div>
+                  <span className="line-total">{formatPrice(l.lineTotal)}</span>
                   <div className="stepper small">
                     <button onClick={() => setQty(l.key, l.qty - 1)} aria-label={`Remove one ${l.name}`}>{l.qty === 1 ? <Trash2 size={14} /> : <Minus size={14} />}</button>
                     <span>{l.qty}</span>
@@ -80,6 +109,7 @@ export default function OrderDrawer() {
             </div>
 
             <div className="drawer-foot">
+              <div className="drawer-total"><span>Total <small>({count} {count === 1 ? 'item' : 'items'})</small></span><strong>{formatPrice(total)}</strong></div>
               <a className="button button-whatsapp" href={whatsappLink(message)} target="_blank" rel="noreferrer">
                 <MessageCircle size={18} /> Send order on WhatsApp
               </a>
@@ -87,7 +117,7 @@ export default function OrderDrawer() {
                 <a href={`tel:${siteConfig.phoneLink}`}><Phone size={14} /> Or call {siteConfig.phoneDisplay}</a>
                 <button onClick={clear}>Clear all</button>
               </div>
-              <p className="drawer-note">No online payment — we’ll confirm availability and the total on WhatsApp.</p>
+              <p className="drawer-note">No online payment needed — we’ll confirm availability on WhatsApp.</p>
             </div>
           </>
         )}

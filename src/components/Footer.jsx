@@ -19,10 +19,10 @@ export default function Footer() {
             <span className="footer-hindi-en">Do come again!</span>
           </div>
           <div className="footer-column"><span className="footer-label">Explore</span><a href="#welcome">Our story</a><a href="#menu">Our menu</a><a href="#gallery">Food gallery</a><a href="#visit">Find us</a></div>
-          <div className="footer-column"><span className="footer-label">Visit us</span><span>{siteConfig.address}</span><span>{siteConfig.hours}</span><a href={`tel:${siteConfig.phoneLink}`}>{siteConfig.phoneDisplay}</a></div>
-          <div className="footer-column footer-social"><span className="footer-label">Stay connected</span><a href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={14} /></a>{siteConfig.social.instagram && <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer"><Instagram size={14} /> Instagram</a>}{siteConfig.social.facebook && <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer"><Facebook size={14} /> Facebook</a>}</div>
+          <div className="footer-column"><span className="footer-label">Visit us</span><span>{siteConfig.address}</span><span>{siteConfig.hours}</span><a href={`tel:${siteConfig.phoneLink}`}>Call {siteConfig.phoneDisplay}</a></div>
+          <div className="footer-column footer-social"><span className="footer-label">Stay connected</span><a href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp {siteConfig.whatsappDisplay} <ArrowUpRight size={14} /></a>{siteConfig.social.instagram && <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer"><Instagram size={14} /> Instagram</a>}{siteConfig.social.facebook && <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer"><Facebook size={14} /> Facebook</a>}</div>
         </div>
-        <KulluBand height={18} />
+        <KulluBand height={16} />
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} ZAIQA · Village Jol, Bilaspur. Made with warmth in Himachal.</span><a href="#home">Back to top <ArrowUp size={13} /></a></div>
       </div>
     </footer>

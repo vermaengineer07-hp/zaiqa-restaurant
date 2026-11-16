@@ -18,31 +18,28 @@ const safeId = id => id.replace(/[^a-zA-Z0-9_-]/g, '')
 /* ------------------------------------------------------------------ */
 /*  Kullu shawl border — the geometric woven band of Himachal          */
 /* ------------------------------------------------------------------ */
-export function KulluBand({ variant = 'dark', height = 28, className = '' }) {
+// A refined take on the woven border: gold rules and small diamonds, one accent colour.
+export function KulluBand({ variant = 'dark', height = 18, className = '' }) {
   const id = safeId(`kullu${useId()}`)
-  const base = variant === 'light' ? '#f6ecd9' : '#1b130e'
-  const s = height / 28
+  const light = variant === 'light'
+  const base = light ? '#f4ead8' : '#1f140c'
+  const gold = light ? '#b8862e' : '#d4a24c'
+  const accent = light ? '#8e2f3a' : '#b0474f'
+  const s = height / 18
   return (
     <svg className={`kullu-band ${className}`} width="100%" height={height} aria-hidden="true" focusable="false">
       <defs>
-        <pattern id={id} width={56 * s} height={28 * s} patternUnits="userSpaceOnUse">
+        <pattern id={id} width={36 * s} height={18 * s} patternUnits="userSpaceOnUse">
           <g transform={`scale(${s})`}>
-            <rect width="56" height="28" fill={base} />
-            <rect width="56" height="3" fill="#c8382f" />
-            <rect y="3" width="56" height="2" fill="#f0b429" />
-            <rect y="23" width="56" height="2" fill="#f0b429" />
-            <rect y="25" width="56" height="3" fill="#c8382f" />
-            <polygon points="28,6.5 40,14 28,21.5 16,14" fill="#c2366f" />
-            <polygon points="28,10 34,14 28,18 22,14" fill="#f0b429" />
-            <polygon points="28,12.4 30.4,14 28,15.6 25.6,14" fill={base} />
-            <polygon points="0,6.5 12,14 0,21.5" fill="#2f8a4e" />
-            <polygon points="56,6.5 44,14 56,21.5" fill="#2f8a4e" />
-            <polygon points="0,10 6,14 0,18" fill="#1f6aa5" />
-            <polygon points="56,10 50,14 56,18" fill="#1f6aa5" />
-            <polygon points="10,5 14,9 18,5" fill="#e46b2a" />
-            <polygon points="38,5 42,9 46,5" fill="#1f6aa5" />
-            <polygon points="10,23 14,19 18,23" fill="#1f6aa5" />
-            <polygon points="38,23 42,19 46,23" fill="#e46b2a" />
+            <rect width="36" height="18" fill={base} />
+            <rect y="2" width="36" height=".8" fill={gold} opacity=".75" />
+            <rect y="15.2" width="36" height=".8" fill={gold} opacity=".75" />
+            <polygon points="18,4.6 23.5,9 18,13.4 12.5,9" fill="none" stroke={gold} strokeWidth=".9" />
+            <polygon points="18,7.3 20.2,9 18,10.7 15.8,9" fill={accent} />
+            <polygon points="0,7.6 1.8,9 0,10.4" fill={gold} />
+            <polygon points="36,7.6 34.2,9 36,10.4" fill={gold} />
+            <circle cx="6.5" cy="9" r=".75" fill={gold} opacity=".7" />
+            <circle cx="29.5" cy="9" r=".75" fill={gold} opacity=".7" />
           </g>
         </pattern>
       </defs>

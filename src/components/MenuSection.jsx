@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
-import { Search, X, Soup, Drumstick, Egg, Wheat, Coffee, Sparkles, Plus, Minus, Flame } from 'lucide-react'
-import { menuCategories, comingSoon } from '../data/menu'
+import { Search, X, Soup, Drumstick, Egg, Wheat, Coffee, Sunrise, Sparkles, Plus, Minus, Flame } from 'lucide-react'
+import { menuCategories, comingSoon, defaultOption, priceOf, formatPrice } from '../data/menu'
 import { useOrder } from '../context/OrderContext'
 import { Reveal } from '../hooks/useReveal'
 import SectionHeading from './SectionHeading'
 import DietMark from './DietMark'
 
-const ICONS = { soup: Soup, drumstick: Drumstick, egg: Egg, wheat: Wheat, coffee: Coffee }
+const ICONS = { sunrise: Sunrise, soup: Soup, drumstick: Drumstick, egg: Egg, wheat: Wheat, coffee: Coffee }
 const DIETS = [
   { id: 'all', label: 'All' },
   { id: 'veg', label: 'Veg' },
@@ -30,7 +30,7 @@ export default function MenuSection() {
       .filter(c => active === 'all' || c.id === active)
       .map(c => ({
         ...c,
-        items: c.items.filter(i => matchesDiet(i, diet) && (!q || `${i.name} ${i.note} ${(i.options || []).join(' ')} ${c.label}`.toLowerCase().includes(q))),
+        items: c.items.filter(i => matchesDiet(i, diet) && (!q || `${i.name} ${i.note} ${(i.options || []).map(o => o.label).join(' ')} ${c.label}`.toLowerCase().includes(q))),
       }))
       .filter(c => c.items.length)
   }, [active, diet, query])
@@ -40,7 +40,7 @@ export default function MenuSection() {
   return (
     <section className="section menu-section" id="menu">
       <div className="container">
-        <SectionHeading eyebrow="Made with care, served with warmth" hindi="ज़ायक़े की थाली" title="Something for every craving" text="Tap + to add dishes to your order, then send it to us on WhatsApp in one go." />
+        <SectionHeading eyebrow="Made with care, served with warmth" hindi="ज़ायक़े की थाली" title="Something for every craving" text="Pick a portion, tap Add, and send your whole order to us on WhatsApp in one go — with the total worked out for you." />
 
         <div className="menu-toolbar">
           <label className="menu-search">
@@ -106,7 +106,7 @@ export default function MenuSection() {
             {comingSoon.map(item => <span key={item}>{item}</span>)}
           </div>
         </Reveal>
-        <p className="menu-footnote">Our menu is prepared with care. Please ask our team about today’s availability and prices.</p>
+        <p className="menu-footnote">All prices in ₹. Please ask our team about today’s availability.</p>
       </div>
     </section>
   )
@@ -114,9 +114,10 @@ export default function MenuSection() {
 
 function MenuCard({ item, index }) {
   const { add, lines, setQty } = useOrder()
-  const [option, setOption] = useState(item.options ? item.options[item.options.length - 1] : '')
+  const [option, setOption] = useState(() => defaultOption(item))
   const key = `${item.name}|${option}`
   const qty = lines.find(l => l.key === key)?.qty || 0
+  const price = priceOf(item, option)
 
   return (
     <Reveal as="article" className={`menu-card ${qty ? 'in-order' : ''}`} delay={Math.min(index, 6) * 50}>
@@ -129,15 +130,17 @@ function MenuCard({ item, index }) {
       {item.options ? (
         <div className="option-row" role="radiogroup" aria-label={`${item.name} options`}>
           {item.options.map(o => (
-            <button key={o} role="radio" aria-checked={option === o} className={option === o ? 'opt active' : 'opt'} onClick={() => setOption(o)}>{o}</button>
+            <button key={o.label} role="radio" aria-checked={option === o.label} className={option === o.label ? 'opt active' : 'opt'} onClick={() => setOption(o.label)}>
+              {o.label} <b>{formatPrice(o.price)}</b>
+            </button>
           ))}
         </div>
       ) : (
-        <p className="menu-detail">{item.detail}</p>
+        <p className="menu-price">{formatPrice(item.price)}{item.detail && <small>{item.detail}</small>}</p>
       )}
       <div className="card-action">
         {qty === 0 ? (
-          <button className="add-btn" onClick={() => add(item, option)} aria-label={`Add ${item.name}${option ? `, ${option}` : ''} to order`}>
+          <button className="add-btn" onClick={() => add(item, option)} aria-label={`Add ${item.name}${option ? `, ${option}` : ''}, ${formatPrice(price)}, to order`}>
             <Plus size={16} /> Add
           </button>
         ) : (

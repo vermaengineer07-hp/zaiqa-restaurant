@@ -1,10 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { priceOf } from '../data/menu'
 
 const OrderContext = createContext(null)
-const STORAGE_KEY = 'zaiqa-order-v1'
+const STORAGE_KEY = 'zaiqa-order-v2'
 
+// Keep only saved lines that still match a dish & option on the current menu.
 const load = () => {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [] } catch { return [] }
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []
+    return saved.filter(l => l && l.qty > 0 && priceOf(l.name, l.option) !== null)
+  } catch { return [] }
 }
 
 export function OrderProvider({ children }) {
@@ -38,13 +43,18 @@ export function OrderProvider({ children }) {
   }, [])
 
   const clear = useCallback(() => setLines([]), [])
+  const priced = useMemo(() => lines.map(l => {
+    const price = priceOf(l.name, l.option) ?? 0
+    return { ...l, price, lineTotal: price * l.qty }
+  }), [lines])
+  const total = priced.reduce((n, l) => n + l.lineTotal, 0)
   const count = lines.reduce((n, l) => n + l.qty, 0)
   const qtyOf = useCallback(name => lines.filter(l => l.name === name).reduce((n, l) => n + l.qty, 0), [lines])
 
   const value = useMemo(() => ({
-    lines, count, add, setQty, clear, qtyOf, drawerOpen, toast,
+    lines: priced, count, total, add, setQty, clear, qtyOf, drawerOpen, toast,
     openDrawer: () => setDrawerOpen(true), closeDrawer: () => setDrawerOpen(false),
-  }), [lines, count, add, setQty, clear, qtyOf, drawerOpen, toast])
+  }), [priced, count, total, add, setQty, clear, qtyOf, drawerOpen, toast])
 
   return <OrderContext.Provider value={value}>{children}</OrderContext.Provider>
 }

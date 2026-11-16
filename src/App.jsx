@@ -11,12 +11,14 @@ import FloatingActions from './components/FloatingActions'
 import { KulluBand } from './components/HimachaliArt'
 import { OrderProvider } from './context/OrderContext'
 import { useOpenStatus } from './hooks/useOpenStatus'
+import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { whatsappLink } from './data/siteConfig'
 import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from './hooks/useReveal'
 
 function App() {
   const status = useOpenStatus()
+  useSmoothScroll()
   return (
     <OrderProvider>
       <a className="skip-link" href="#menu">Skip to menu</a>

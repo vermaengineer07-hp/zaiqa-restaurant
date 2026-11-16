@@ -39,19 +39,20 @@ npm run preview
 - **Live pahadi sky hero**: parallax mountains, deodars, a Himachali temple and the little ZAIQA house. The sky follows India time (dawn / day / dusk / night), and visitors can switch it or turn on snowfall. Tap the hanging wooden signboard for a greeting.
 - **Live open/closed badge**: uses `openHour` / `closeHour` in `siteConfig.js` (India time).
 - **"Let the hills choose"**: a mood-based dish picker (moods live in `src/data/menu.js`).
-- **Interactive menu**: search, Veg / Non-veg filter, category tabs, portion choice and quantity. Guests build an order and send it to WhatsApp as a ready-written message. No prices or online payment.
+- **Interactive menu**: search, Veg / Non-veg filter, category tabs, portion choice and quantity. Prices (₹) are shown on every dish, and the order drawer adds up the total. Guests send the order to WhatsApp as a ready-written message with prices and total. No online payment.
 - **Himachali touches**: Kullu-shawl pattern bands, kath-kuni (wood & stone) photo frame, Himachali topi, HP roadside milestone, and Devanagari accents.
-- **Mobile**: a bottom dock (Menu · Call · Order · WhatsApp) and a bottom-sheet order drawer.
+- **Mobile, app-style**: bottom tab bar (Home · Menu · Order · Visit · Chat), a swipe-down order sheet, a swipeable gallery and compact menu rows. Visitors can "Add to Home Screen" and it opens full-screen like an app (`public/manifest.webmanifest`, icons in `public/icons/`).
+- **Smooth scrolling** on desktop (Lenis). Phones keep their native scrolling, and visitors who prefer reduced motion get the browser default.
 
 ### Important editable files
-- `src/data/menu.js` — menu categories, items, veg/non-veg (`diet`), portion choices (`options`), coming-soon items and the craving-picker moods. Prices are not included.
-- `src/data/siteConfig.js` — phone, WhatsApp number, address, opening hours (text + `openHour`/`closeHour` for the live badge), map search, social links.
+- `src/data/menu.js` — menu categories, items, veg/non-veg (`diet`), prices (`price`, or `options` with a price each, e.g. Half / Full), coming-soon items and the craving-picker moods. Change a price there and it updates everywhere, including the order total.
+- `src/data/siteConfig.js` — call number (`phone…`), a separate WhatsApp number for chats and orders (`whatsapp…`), address, opening hours (text + `openHour`/`closeHour` for the live badge), map search, Instagram and Facebook links.
 - `public/images/zaiqa-logo.png` — your original logo. Replace only if you intentionally provide a new official logo.
 
 ## Notes
 - WhatsApp opens a chat with the restaurant number and a prefilled message (or the guest's full order list). It does not process payments.
 - A guest's order list is remembered in their own browser until they clear it.
-- Google Maps is embedded using a search for the restaurant's Village Jol address. If you have an exact Google Maps pin/share link, replace `mapsQuery` in `siteConfig.js` with the precise place name or address.
-- Social links are hidden until you add their URLs in `siteConfig.js`.
+- Google Maps currently points at Jol village, because Google doesn't find the restaurant by name yet. Once ZaiQa is listed on Google Maps, put its exact place name in `mapsQuery` in `siteConfig.js`.
+- Instagram and Facebook links appear in the header menu, gallery, Visit section and footer. Clear a URL in `siteConfig.js` to hide it.
 - Gallery, welcome and callout photography are loaded from Unsplash over the internet. The hero scene is drawn in code (no image download).
 - No customer reviews are fabricated; no testimonial section is shown until real customer feedback is available.

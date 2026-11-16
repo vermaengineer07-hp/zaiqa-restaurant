@@ -1,17 +1,24 @@
 // Update contact details and social links here when needed.
 export const siteConfig = {
+  // Phone calls
   phoneDisplay: '+91 78765 97776',
   phoneLink: '+917876597776',
-  whatsappNumber: '917876597776',
+  // WhatsApp chats & orders
+  whatsappDisplay: '+91 98165 55950',
+  whatsappNumber: '919816555950',
   address: 'Village Jol Roadside, Bilaspur, Himachal Pradesh, India',
   hours: 'Every day · 7:00 AM – 10:00 PM',
   // Used for the live "Open now / Closed" badge (24-hour clock, India time).
   openHour: 7,
   closeHour: 22,
-  mapsQuery: 'ZAIQA Restaurant, Village Jol, Bilaspur, Himachal Pradesh, India',
+  // Google can't find the restaurant by name yet, so this points at Jol village (on NH-205).
+  // Replace with the exact place name once ZaiQa is listed on Google Maps.
+  mapsQuery: 'Jol, Bilaspur, Himachal Pradesh',
+  mapsZoom: 14,
   social: {
-    instagram: '',
-    facebook: '',
+    instagram: 'https://www.instagram.com/thezaiqakitchenhp/',
+    instagramHandle: '@thezaiqakitchenhp',
+    facebook: 'https://www.facebook.com/share/1JB2UvayrK/',
   },
 }
 

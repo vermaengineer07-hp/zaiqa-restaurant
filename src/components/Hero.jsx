@@ -31,7 +31,7 @@ export default function Hero({ status }) {
 
   const stars = useMemo(() => {
     const r = seeded(3)
-    return Array.from({ length: 90 }, () => ({ x: r() * 100, y: r() * 62, s: 1 + r() * 2, d: r() * 5 }))
+    return Array.from({ length: 70 }, () => ({ x: r() * 100, y: r() * 62, s: 1 + r() * 2, d: r() * 5 }))
   }, [])
 
   // Pointer + scroll parallax, written to CSS variables (no React re-render).
@@ -55,6 +55,7 @@ export default function Hero({ status }) {
     // Only animate while the hero is on screen.
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
+      el.classList.toggle('is-paused', !visible)
       cancelAnimationFrame(raf)
       if (visible) raf = requestAnimationFrame(tick)
     })
@@ -89,7 +90,7 @@ export default function Hero({ status }) {
           </span>
           <p className="hero-greet">Ram Ram ji · <span lang="hi">स्वागत है</span></p>
           <h1>A taste of <em>the hills,</em><br />right by the road.</h1>
-          <p className="hero-sub">Steaming momos, kadai chicken, masala omelettes and a warm cup of chai — served with true pahadi hospitality in Village Jol, Bilaspur.</p>
+          <p className="hero-sub">Hot parathas for breakfast, steaming momos, kadai chicken and a warm cup of chai — served with true pahadi hospitality in Village Jol, Bilaspur.</p>
           <div className="hero-actions">
             <a className="button button-gold" href="#menu">Explore the menu <ArrowDown size={17} /></a>
             <button className="button button-glass" onClick={openDrawer}>

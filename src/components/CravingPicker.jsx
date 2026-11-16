@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Snowflake, Flame, Heart, CupSoda, Leaf, Shuffle, Plus, ArrowDown } from 'lucide-react'
-import { moods, findItem } from '../data/menu'
+import { Snowflake, Flame, Heart, CupSoda, Leaf, Sunrise, Shuffle, Plus, ArrowDown } from 'lucide-react'
+import { moods, findItem, defaultOption, priceOf, formatPrice } from '../data/menu'
 import { useOrder } from '../context/OrderContext'
 import { KulluBand } from './HimachaliArt'
 import DietMark from './DietMark'
 
-const ICONS = { snowflake: Snowflake, flame: Flame, heart: Heart, cup: CupSoda, leaf: Leaf }
+const ICONS = { sunrise: Sunrise, snowflake: Snowflake, flame: Flame, heart: Heart, cup: CupSoda, leaf: Leaf }
 
 export default function CravingPicker() {
   const [mood, setMood] = useState(null)
@@ -27,7 +27,7 @@ export default function CravingPicker() {
     const land = () => {
       const item = findItem(final)
       setDisplay(final)
-      setOption(item?.options?.[item.options.length - 1] || '')
+      setOption(item ? defaultOption(item) : '')
       setSpinning(false)
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { land(); return }
@@ -88,15 +88,17 @@ export default function CravingPicker() {
               {item && !spinning && (
                 <>
                   <span className="result-meta"><DietMark diet={item.diet} /> {item.note} · {item.categoryLabel}</span>
-                  {item.options && (
+                  {item.options ? (
                     <div className="option-row" role="radiogroup" aria-label="Choose portion">
                       {item.options.map(o => (
-                        <button key={o} role="radio" aria-checked={option === o} className={option === o ? 'opt active' : 'opt'} onClick={() => setOption(o)}>{o}</button>
+                        <button key={o.label} role="radio" aria-checked={option === o.label} className={option === o.label ? 'opt active' : 'opt'} onClick={() => setOption(o.label)}>{o.label} <b>{formatPrice(o.price)}</b></button>
                       ))}
                     </div>
+                  ) : (
+                    <span className="result-price">{formatPrice(item.price)}{item.detail && <small> · {item.detail}</small>}</span>
                   )}
                   <div className="result-actions">
-                    <button className="button button-gold" onClick={() => add(item, option)}><Plus size={16} /> Add to my order</button>
+                    <button className="button button-gold" onClick={() => add(item, option)}><Plus size={16} /> Add to my order · {formatPrice(priceOf(item, option) ?? 0)}</button>
                     <button className="button button-ghost" onClick={() => spin()}><Shuffle size={16} /> Try again</button>
                   </div>
                   <a className="result-link" href="#menu">See the full menu <ArrowDown size={14} /></a>
@@ -106,7 +108,6 @@ export default function CravingPicker() {
           )}
         </div>
       </div>
-      <KulluBand />
     </section>
   )
 }
