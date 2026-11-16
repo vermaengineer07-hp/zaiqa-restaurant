@@ -15,7 +15,7 @@ export const menuCategories = [
     hindi: 'ब्रेकफास्ट',
     icon: 'sunrise',
     items: [
-      { name: 'Aloo Paratha', diet: 'veg', price: 40, note: 'Stuffed with spiced potato' },
+      { name: 'Aloo Paratha', diet: 'veg', price: 30, note: 'Stuffed with spiced potato' },
       { name: 'Aloo Pyaz Paratha', diet: 'veg', price: 40, note: 'Potato & onion, hot off the tawa' },
       { name: 'Paneer Paratha', diet: 'veg', price: 50, note: 'Stuffed with spiced paneer' },
       { name: 'Gobhi Paratha', diet: 'veg', price: 40, note: 'Stuffed with spiced cauliflower' },
