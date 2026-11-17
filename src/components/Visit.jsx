@@ -1,5 +1,5 @@
 import { ArrowUpRight, Clock3, MapPin, Phone, MessageCircle, Navigation, Instagram, Facebook } from 'lucide-react'
-import { siteConfig, whatsappLink, mapsUrl } from '../data/siteConfig'
+import { siteConfig, whatsappLink, mapsUrl, mapsEmbedUrl } from '../data/siteConfig'
 import { formatHour } from '../hooks/useOpenStatus'
 import { Milestone } from './HimachaliArt'
 import { Reveal } from '../hooks/useReveal'
@@ -51,7 +51,7 @@ export default function Visit({ status }) {
           </div>
 
           <Reveal className="map-frame" delay={120}>
-            <iframe title="Map showing ZAIQA near Village Jol, Bilaspur" src={`https://www.google.com/maps?q=${encodeURIComponent(siteConfig.mapsQuery)}&z=${siteConfig.mapsZoom}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe title="Map showing ZAIQA at Village Jol, Bilaspur" src={mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <a href={mapsUrl} target="_blank" rel="noreferrer" className="map-caption"><Navigation size={15} /> Get directions <ArrowUpRight size={15} /></a>
           </Reveal>
         </div>

@@ -52,7 +52,8 @@ npm run preview
 ## Notes
 - WhatsApp opens a chat with the restaurant number and a prefilled message (or the guest's full order list). It does not process payments.
 - A guest's order list is remembered in their own browser until they clear it.
-- Google Maps currently points at Jol village, because Google doesn't find the restaurant by name yet. Once ZaiQa is listed on Google Maps, put its exact place name in `mapsQuery` in `siteConfig.js`.
+- Google Maps uses the exact ZAIQA pin (`location` + `mapsShareLink` in `siteConfig.js`).
+- Delivery charges (free above ₹799 within 8 km, ₹90 within 10 km, + ₹15/km beyond, max 25 km) live in `delivery` in `siteConfig.js`.
 - Instagram and Facebook links appear in the header menu, gallery, Visit section and footer. Clear a URL in `siteConfig.js` to hide it.
 - Gallery, welcome and callout photography are loaded from Unsplash over the internet. The hero scene is drawn in code (no image download).
 - No customer reviews are fabricated; no testimonial section is shown until real customer feedback is available.
