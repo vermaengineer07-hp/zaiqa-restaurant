@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="footer-wood">
         <div className="container footer-main">
           <div className="footer-brand">
-            <span className="footer-sign"><img src="/images/zaiqa-logo.png" alt="ZAIQA — Eat good, feel good" /></span>
+            <span className="footer-sign"><img src="/images/zaiqa-logo-600.webp" srcSet="/images/zaiqa-logo-600.webp 600w, /images/zaiqa-logo-1200.webp 1200w" sizes="200px" width="1200" height="800" alt="ZAIQA — Eat good, feel good" /></span>
             <p>A little taste of the hills.<br />A lot of reasons to come back.</p>
             <span className="footer-hindi" lang="hi">फिर आना जी!</span>
             <span className="footer-hindi-en">Do come again!</span>

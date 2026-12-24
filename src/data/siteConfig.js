@@ -7,10 +7,10 @@ export const siteConfig = {
   whatsappDisplay: '+91 98165 55950',
   whatsappNumber: '919816555950',
   address: 'Village Jol Roadside, Bilaspur, Himachal Pradesh, India',
-  hours: 'Every day · 7:00 AM – 10:00 PM',
+  hours: 'Every day · 7:00 AM – 8:00 PM',
   // Used for the live "Open now / Closed" badge (24-hour clock, India time).
   openHour: 7,
-  closeHour: 22,
+  closeHour: 20,
   // Exact ZAIQA pin on Google Maps (from https://maps.app.goo.gl/1gKHmNCSkCfXRW5K7).
   location: { lat: 31.4147213, lng: 76.5370934 },
   mapsShareLink: 'https://maps.app.goo.gl/1gKHmNCSkCfXRW5K7',

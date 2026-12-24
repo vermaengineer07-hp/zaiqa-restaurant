@@ -108,7 +108,7 @@ export default function Hero({ status }) {
             aria-label="ZAIQA wooden signboard — tap to say hello"
           >
             <span className="rope rope-l" /><span className="rope rope-r" />
-            <span className="sign-board"><img src="/images/zaiqa-logo.png" alt="ZAIQA — Eat good, feel good" /></span>
+            <span className="sign-board"><img src="/images/zaiqa-logo-600.webp" srcSet="/images/zaiqa-logo-600.webp 600w, /images/zaiqa-logo-1200.webp 1200w" sizes="(max-width: 760px) 190px, 360px" width="1200" height="800" alt="ZAIQA — Eat good, feel good" /></span>
           </button>
           {greeting && <span key={`g${swing}`} className="sign-bubble" role="status">{greeting}</span>}
           {!greeting && <span className="sign-hint">Tap the board ✦</span>}

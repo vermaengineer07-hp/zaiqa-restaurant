@@ -200,11 +200,11 @@ h1, h2, h3, p { margin-top: 0 }
 .hanging-sign { position: relative; display: block; border: 0; background: none; padding: 0; transform-origin: 50% -220px; animation: sway 6s ease-in-out infinite; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45)) }
 .hanging-sign.swing-hard { animation: swingHard 2s var(--ease), sway 6s 2s ease-in-out infinite }
 .rope { position: absolute; bottom: calc(100% - 8px); width: 4px; height: 520px; background: repeating-linear-gradient(-50deg, #d8b47a 0 4px, #8e6a3c 4px 7px); border-radius: 2px; -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 85%); mask-image: linear-gradient(to top, #000 55%, transparent 85%) }
-.rope-l { left: 20% } .rope-r { right: 20% }
-.sign-board { position: relative; display: block; width: clamp(230px, 24vw, 330px); aspect-ratio: 1.5; border-radius: 16px; overflow: hidden; border: 6px solid #3b2313; box-shadow: inset 0 0 0 2px rgba(244, 198, 110, .45) }
+.rope-l { left: 10% } .rope-r { right: 10% }
+.sign-board { position: relative; display: block; width: clamp(250px, 26vw, 360px); aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; border: 6px solid #3b2313; background: #4a2814; box-shadow: inset 0 0 0 2px rgba(244, 198, 110, .45) }
 .sign-board::before, .sign-board::after { content: ""; position: absolute; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f7d58a, #8b6420); z-index: 1; box-shadow: 0 1px 2px rgba(0, 0, 0, .5) }
-.sign-board::before { left: calc(20% - 8px) } .sign-board::after { right: calc(20% - 8px) }
-.sign-board img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 33%; transform: scale(1.1) }
+.sign-board::before { left: calc(10% - 8px) } .sign-board::after { right: calc(10% - 8px) }
+.sign-board img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50% }
 .hanging-sign:hover .sign-board { box-shadow: inset 0 0 0 2px rgba(244, 198, 110, .9) }
 @keyframes sway { 0%, 100% { transform: rotate(-1.6deg) } 50% { transform: rotate(1.6deg) } }
 @keyframes swingHard { 0% { transform: rotate(0) } 15% { transform: rotate(9deg) } 35% { transform: rotate(-7deg) } 55% { transform: rotate(4.5deg) } 75% { transform: rotate(-2.4deg) } 100% { transform: rotate(-1.6deg) } }
@@ -382,8 +382,8 @@ h1, h2, h3, p { margin-top: 0 }
 
 /* Gallery */
 .gallery-section { background: var(--paper) }
-.gallery-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr .85fr; grid-template-rows: 240px 240px; grid-template-areas: "a b b c" "a d e c"; gap: 16px }
-.area-a { grid-area: a } .area-b { grid-area: b } .area-c { grid-area: c } .area-d { grid-area: d } .area-e { grid-area: e }
+.gallery-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; grid-template-rows: 260px 260px; grid-template-areas: "a b b c" "a d e f"; gap: 16px }
+.area-a { grid-area: a } .area-b { grid-area: b } .area-c { grid-area: c } .area-d { grid-area: d } .area-e { grid-area: e } .area-f { grid-area: f }
 .gallery-insta { display: flex; justify-content: center; margin-top: 30px }
 .gallery-insta a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); transition: border-color .3s, transform .3s var(--ease) }
 .gallery-insta a:hover { border-color: var(--gold); transform: translateY(-2px) }
@@ -458,8 +458,8 @@ a.contact-card:hover .contact-arrow { transform: translate(3px, -3px) }
 .footer-trees path, .footer-trees rect { fill: var(--wood-900) }
 .footer-wood { background: var(--grain), var(--wood-900); padding: 40px 0 0 }
 .footer-main { display: grid; grid-template-columns: 1.5fr .7fr 1.2fr .8fr; gap: 45px; padding-bottom: 50px }
-.footer-sign { display: block; width: 190px; aspect-ratio: 1.5; border-radius: 14px; overflow: hidden; border: 4px solid #3b2313; box-shadow: 0 0 0 1px rgba(244, 198, 110, .4), 0 20px 40px rgba(0, 0, 0, .4) }
-.footer-sign img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 33%; transform: scale(1.1); display: block }
+.footer-sign { display: block; width: 200px; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; border: 4px solid #3b2313; box-shadow: 0 0 0 1px rgba(244, 198, 110, .4), 0 20px 40px rgba(0, 0, 0, .4) }
+.footer-sign img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block }
 .footer-brand p { font: italic 500 17px/1.6 var(--serif); color: #cdbfa8; margin: 20px 0 14px }
 .footer-hindi { display: block; font-size: 26px; color: var(--gold-2) }
 .footer-hindi-en { font: 400 15px var(--hand); color: #a8977d }
@@ -584,7 +584,7 @@ a, button { -webkit-tap-highlight-color: transparent }
   .hero { padding-bottom: 150px }
   .hero-content { grid-template-columns: 1fr; gap: 10px }
   .sign-wrap { order: -1; justify-self: end; padding-top: 0; margin-bottom: -20px }
-  .sign-board { width: 170px }
+  .sign-board { width: 190px }
   .sign-bubble { font-size: 16px; margin-top: 18px }
   .sign-hint { margin-top: 14px; font-size: 15px }
   .hero-watermark { top: auto; bottom: 36%; font-size: 120px }
@@ -680,7 +680,7 @@ a, button { -webkit-tap-highlight-color: transparent }
 }
 
 @media (max-width: 1080px) and (min-width: 761px) {
-  .gallery-grid { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 220px 220px 220px; grid-template-areas: "a b b" "a c d" "e e d" }
+  .gallery-grid { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 220px 220px 220px; grid-template-areas: "a b b" "a c d" "e f f" }
 }
 
 /* Phones: feel like an app */

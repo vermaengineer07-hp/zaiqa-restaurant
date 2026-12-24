@@ -15,7 +15,13 @@ export default function Welcome() {
       <div className="container welcome-layout">
         <Reveal className="welcome-visual">
           <div className="kathkuni-frame">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Warm, welcoming restaurant dining space" loading="lazy" />
+            <img
+              src="/images/gallery/dining-roadside-1000.webp"
+              srcSet="/images/gallery/dining-roadside-600.webp 600w, /images/gallery/dining-roadside-1000.webp 1000w"
+              sizes="(max-width: 760px) 90vw, 45vw"
+              alt="Inside ZAIQA — red chairs, set tables and cars parked by the open shutter"
+              loading="lazy" decoding="async"
+            />
           </div>
           <div className="welcome-stamp">
             <span lang="hi">आओ जी</span>
