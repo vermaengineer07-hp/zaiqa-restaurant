@@ -26,6 +26,8 @@ export const siteConfig = {
     // Straight-line distance × this ≈ road distance on hill roads (estimate only).
     roadFactor: 1.35,
   },
+  // Google review form for ZAIQA (used by the review section above the footer).
+  googleReviewLink: 'https://g.page/r/CUWkojMauqshEBM/review',
   social: {
     instagram: 'https://www.instagram.com/thezaiqakitchenhp/',
     instagramHandle: '@thezaiqakitchenhp',

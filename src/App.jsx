@@ -5,6 +5,7 @@ import CravingPicker from './components/CravingPicker'
 import MenuSection from './components/MenuSection'
 import Gallery from './components/Gallery'
 import Visit from './components/Visit'
+import GoogleReview from './components/GoogleReview'
 import Footer from './components/Footer'
 import OrderDrawer from './components/OrderDrawer'
 import FloatingActions from './components/FloatingActions'
@@ -42,6 +43,7 @@ function App() {
         </section>
 
         <Visit status={status} />
+        <GoogleReview />
       </main>
       <Footer />
       <OrderDrawer />

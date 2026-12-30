@@ -452,6 +452,30 @@ a.contact-card:hover .contact-arrow { transform: translate(3px, -3px) }
 .map-caption { position: absolute; bottom: 16px; left: 16px; background: var(--deodar); color: var(--cream); padding: 13px 18px; border-radius: 999px; display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; box-shadow: 0 10px 25px rgba(0, 0, 0, .25); transition: transform .25s var(--ease) }
 .map-caption:hover { transform: translateY(-2px) }
 
+/* Google review invite (sits on paper-2 so it joins the footer treeline seamlessly) */
+.review-section { background: var(--paper-2); padding: 0 0 110px }
+.review-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.35fr .85fr; gap: 56px; align-items: center; padding: 64px 64px 84px; border-radius: 28px; color: var(--cream); background: radial-gradient(circle at 88% 8%, rgba(244, 198, 110, .16), transparent 42%), linear-gradient(150deg, var(--deodar-2), var(--deodar) 60%, #17301f); box-shadow: 0 40px 70px -40px rgba(31, 61, 43, .75); isolation: isolate }
+.review-card::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(244, 198, 110, .22); border-radius: 20px; pointer-events: none }
+.review-trees { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 80px; z-index: -1; pointer-events: none }
+.review-trees path { fill: rgba(10, 24, 16, .45) }
+.review-copy .eyebrow { color: var(--gold-2) }
+.review-hindi { font-size: 15px; letter-spacing: 0; text-transform: none; color: rgba(248, 239, 223, .7) }
+.review-copy h2 { font: 600 clamp(34px, 4.2vw, 52px)/1.08 var(--serif); letter-spacing: -.03em; color: var(--cream); margin: 16px 0 18px }
+.review-copy h2 em { color: var(--gold-2); font-weight: 500 }
+.review-copy p { font-size: 16.5px; line-height: 1.75; color: rgba(248, 239, 223, .84); max-width: 560px; margin-bottom: 30px }
+.review-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap }
+.review-button { min-height: 56px; padding: 0 28px; font-size: 15.5px }
+.review-note { font-size: 13px; color: rgba(248, 239, 223, .62) }
+.review-side { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 28px; border-radius: 22px; background: rgba(252, 247, 238, .07); border: 1px solid rgba(244, 198, 110, .25) }
+.review-stars { display: flex; gap: 6px; color: var(--gold-2) }
+.review-stars svg { width: 32px; height: 32px; filter: drop-shadow(0 4px 10px rgba(229, 165, 53, .35)) }
+.review-card.is-in .review-stars svg { animation: starPop .6s var(--ease) both; animation-delay: calc(300ms + var(--i) * 90ms) }
+.review-thanks { display: block; font-size: 30px; color: var(--gold-2); margin: 14px 0 20px; transform: rotate(-3deg) }
+.review-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: 100%; text-align: left }
+.review-steps li { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; color: rgba(248, 239, 223, .9) }
+.review-step-icon { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 11px; background: rgba(244, 198, 110, .16); color: var(--gold-2) }
+@keyframes starPop { 0% { opacity: 0; transform: scale(.4) rotate(-20deg) } 100% { opacity: 1; transform: none } }
+
 /* Footer */
 .site-footer { position: relative; color: #e2d6c3; margin-top: -1px }
 .footer-trees { display: block; width: 100%; height: 90px; background: var(--paper-2) }
@@ -728,7 +752,26 @@ a, button { -webkit-tap-highlight-color: transparent }
   .button:active, .add-btn:active, .opt:active, .tab:active, .mood-chip:active, .contact-card:active, .social-btn:active { transform: scale(.97) }
 }
 
+/* Google review invite: tablet & phone */
+@media (max-width: 900px) {
+  .review-card { grid-template-columns: 1fr; gap: 32px; padding: 52px 40px 76px; text-align: center }
+  .review-copy p { margin-left: auto; margin-right: auto }
+  .review-actions { justify-content: center; flex-direction: column; gap: 12px }
+  .review-side { max-width: 420px; width: 100%; margin: 0 auto }
+}
+@media (max-width: 760px) {
+  .review-section { padding-bottom: 72px }
+  .review-card { padding: 40px 22px 70px; border-radius: 24px }
+  .review-card::before { inset: 8px; border-radius: 18px }
+  .review-copy p { font-size: 15.5px }
+  .review-actions, .review-button { width: 100% }
+  .review-button { white-space: normal; text-align: center; padding: 12px 20px }
+  .review-side { padding: 26px 18px }
+  .review-stars svg { width: 28px; height: 28px }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
   .reveal { opacity: 1; transform: none }
+  .review-card.is-in .review-stars svg { animation: none }
 }
